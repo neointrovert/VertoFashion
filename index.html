@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VÉRTO — Zamonaviy Erkaklar Modasi Butigi | O‘zbekiston</title>
+  <meta
+    name="description"
+    content="VÉRTO — ishonchli va zamonaviy erkaklar uchun yevropacha minimalist moda butigi. Kostyumlar, ko‘ylaklar, kurtkalar, poyabzallar va aksessuarlar."
+  />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="VÉRTO — STYLE IS A STATEMENT." />
+  <meta
+    property="og:description"
+    content="Har bir detalda xarakter. Har bir tanlovda ishonch. VÉRTO zamonaviy erkaklar kolleksiyasi."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="uz_UZ" />
+
+  <!-- Google Fonts: Playfair Display, Cormorant Garamond, DM Sans, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-body">
+  <!-- 1. Announcement Bar -->
+  <div id="announcementBar" class="announcement-bar" role="region" aria-label="Maxsus e'lonlar">
+    <div class="container announcement-inner">
+      <div class="announcement-messages">
+        <span>O‘zbekiston bo‘ylab yetkazib berish</span>
+        <span class="announcement-divider" aria-hidden="true">•</span>
+        <span>10% chegirma — birinchi buyurtmangizga</span>
+      </div>
+      <button
+        type="button"
+        id="closeAnnouncementBtn"
+        class="announcement-close"
+        aria-label="E'lon panelini yopish"
+      >
+        &times;
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. Sticky Responsive Navigation -->
+  <header id="siteHeader" class="site-header">
+    <div class="container header-inner">
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="icon-btn mobile-menu-toggle"
+        aria-label="Menyuni ochish"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <span class="hamburger-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <a href="#top" class="brand-logo" aria-label="VÉRTO bosh sahifa">
+        VÉRTO
+      </a>
+
+      <nav class="desktop-nav" aria-label="Asosiy navigatsiya">
+        <ul class="nav-list">
+          <li><a href="#new-arrivals" class="nav-link">Yangi kolleksiya</a></li>
+          <li><a href="#catalog" class="nav-link">Kiyimlar</a></li>
+          <li><a href="#categories" class="nav-link">Oyoq kiyimlar</a></li>
+          <li><a href="#catalog" class="nav-link" data-filter-category="Aksessuarlar">Aksessuarlar</a></li>
+          <li><a href="#philosophy" class="nav-link">Brend haqida</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="openSearchBtn"
+          class="icon-btn"
+          aria-label="Mahsulotlarni qidirish"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="openWishlistBtn"
+          class="icon-btn badge-btn"
+          aria-label="Sevimlilar ro‘yxatini ochish"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span id="wishlistCount" class="counter-badge" aria-live="polite">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="openCartBtn"
+          class="icon-btn badge-btn"
+          aria-label="Xarid savatchasini ochish"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span id="cartCount" class="counter-badge" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside id="mobileDrawer" class="mobile-drawer" aria-label="Mobil menyu" aria-hidden="true">
+    <div class="mobile-drawer-header">
+      <span class="brand-logo">VÉRTO</span>
+      <button type="button" id="closeMobileDrawerBtn" class="close-btn" aria-label="Menyuni yopish">&times;</button>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><a href="#new-arrivals" class="mobile-nav-link">Yangi kolleksiya</a></li>
+      <li><a href="#catalog" class="mobile-nav-link">Kiyimlar</a></li>
+      <li><a href="#categories" class="mobile-nav-link">Oyoq kiyimlar</a></li>
+      <li><a href="#catalog" class="mobile-nav-link" data-filter-category="Aksessuarlar">Aksessuarlar</a></li>
+      <li><a href="#campaign" class="mobile-nav-link">Maxsus kampaniya</a></li>
+      <li><a href="#philosophy" class="mobile-nav-link">Brend haqida</a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <p class="demo-tag">Toshkent • Samarqand • O‘zbekiston bo‘ylab yetkazib berish</p>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="top">
+    <!-- 3. Hero Section -->
+    <section class="hero-section" aria-label="Asosiy kolleksiya">
+      <div class="hero-media-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1800&q=85"
+          alt="Zamonaviy klassik kostyum kiygan erkak model"
+          class="hero-image"
+          data-fallback="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1400&q=80"
+        />
+        <div class="hero-overlay" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content reveal-item">
+        <p class="eyebrow-label hero-eyebrow">VÉRTO — MEN'S COLLECTION</p>
+        <h1 class="hero-title">STYLE IS A STATEMENT.</h1>
+        <p class="hero-subtitle">Har bir detalda xarakter. Har bir tanlovda ishonch.</p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn btn-primary">Kolleksiyani ko‘rish</a>
+          <a href="#philosophy" class="btn-text-link">Brend haqida &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Category Grid (5 Large Cards) -->
+    <section id="categories" class="section section-ivory" aria-labelledby="categoriesHeading">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <p class="eyebrow-label section-eyebrow">KATEGORIYALAR</p>
+          <h2 id="categoriesHeading" class="section-title">Tanlangan Yo‘nalishlar</h2>
+        </div>
+
+        <div class="category-grid">
+          <article class="category-card category-card-featured reveal-item" data-category-jump="Kostyumlar">
+            <img
+              src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&q=80"
+              alt="Klassik va zamonaviy erkaklar kostyumlari"
+              class="category-image"
+              loading="lazy"
+            />
+            <div class="category-scrim" aria-hidden="true"></div>
+            <div class="category-body">
+              <h3 class="category-title">Kostyumlar</h3>
+              <a href="#catalog" class="category-link" data-filter-category="Kostyumlar">Ko‘rish &rarr;</a>
+            </div>
+          </article>
+
+          <article class="category-card reveal-item" data-category-jump="Futbolkalar">
+            <img
+              src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80"
+              alt="Kundalik minimalist erkaklar kiyimlari"
+              class="category-image"
+              loading="lazy"
+            />
+            <div class="category-scrim" aria-hidden="true"></div>
+            <div class="category-body">
+              <h3 class="category-title">Kundalik kiyimlar</h3>
+              <a href="#catalog" class="category-link" data-filter-category="Futbolkalar">Ko‘rish &rarr;</a>
+            </div>
+          </article>
+
+          <article class="category-card reveal-item" data-category-jump="Ko‘ylaklar">
+            <img
+              src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80"
+              alt="Nozik matodan tikilgan erkaklar ko‘ylagi"
+              class="category-image"
+              loading="lazy"
+            />
+            <div class="category-scrim" aria-hidden="true"></div>
+            <div class="category-body">
+              <h3 class="category-title">Ko‘ylaklar</h3>
+              <a href="#catalog" class="category-link" data-filter-category="Ko‘ylaklar">Ko‘rish &rarr;</a>
+            </div>
+          </article>
+
+          <article class="category-card reveal-item" data-category-jump="Poyabzallar">
+            <img
+              src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=900&q=80"
+              alt="Tabiiy charmdan ishlangan erkaklar oyoq kiyimi"
+              class="category-image"
+              loading="lazy"
+            />
+            <div class="category-scrim" aria-hidden="true"></div>
+            <div class="category-body">
+              <h3 class="category-title">Oyoq kiyimlar</h3>
+              <a href="#catalog" class="category-link" data-filter-category="Poyabzallar">Ko‘rish &rarr;</a>
+            </div>
+          </article>
+
+          <article class="category-card reveal-item" data-category-jump="Aksessuarlar">
+            <img
+              src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=80"
+              alt="Erkaklar soati va charm aksessuarlari"
+              class="category-image"
+              loading="lazy"
+            />
+            <div class="category-scrim" aria-hidden="true"></div>
+            <div class="category-body">
+              <h3 class="category-title">Aksessuarlar</h3>
+              <a href="#catalog" class="category-link" data-filter-category="Aksessuarlar">Ko‘rish &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. New Arrivals (8+ Curated Menswear Products) -->
+    <section id="new-arrivals" class="section section-dark" aria-labelledby="newArrivalsHeading">
+      <div class="container">
+        <div class="section-header section-header-split reveal-item">
+          <div>
+            <p class="eyebrow-label section-eyebrow-light">MAVSUMLIK PREMYERA</p>
+            <h2 id="newArrivalsHeading" class="section-title section-title-light">Yangi Kelganlar</h2>
+          </div>
+          <p class="section-subcopy section-subcopy-light">
+            Zamonaviy siluetlar, tabiiy jun, paxta va italyan matolaridan yaratilgan tanlangan modellar.
+          </p>
+        </div>
+
+        <div id="newArrivalsGrid" class="product-grid" role="list"></div>
+      </div>
+    </section>
+
+    <!-- 6. Interactive Product Catalog (16+ Unique Products) -->
+    <section id="catalog" class="section section-ivory" aria-labelledby="catalogHeading">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <p class="eyebrow-label section-eyebrow">TO‘LIQ KOLLEKSIYA</p>
+          <h2 id="catalogHeading" class="section-title">Mahsulotlar Katalogi</h2>
+        </div>
+
+        <!-- Filter & Sort Toolbar -->
+        <div class="catalog-toolbar reveal-item" role="region" aria-label="Katalog filtrlari va saralash">
+          <div id="categoryFilterBar" class="category-pills" role="tablist" aria-label="Kategoriya bo‘yicha filtrlash"></div>
+
+          <div class="catalog-controls-row">
+            <div class="search-inline-box">
+              <label for="catalogSearchInput" class="sr-only">Mahsulot nomi bo‘yicha qidirish</label>
+              <input
+                type="search"
+                id="catalogSearchInput"
+                class="input-control catalog-search-input"
+                placeholder="Model yoki kalit so‘z bo‘yicha qidirish..."
+              />
+            </div>
+
+            <div class="sort-control-box">
+              <label for="catalogSortSelect" class="sort-label">Saralash:</label>
+              <select id="catalogSortSelect" class="select-control">
+                <option value="newest">Yangi</option>
+                <option value="price-asc">Narx: pastdan yuqoriga</option>
+                <option value="price-desc">Narx: yuqoridan pastga</option>
+              </select>
+            </div>
+
+            <button type="button" id="clearFiltersBtn" class="btn btn-outline-dark btn-sm">
+              Filtrlarni tozalash
+            </button>
+          </div>
+        </div>
+
+        <div class="catalog-meta reveal-item">
+          <span id="catalogCountLabel" class="catalog-count-text" aria-live="polite"></span>
+        </div>
+
+        <div id="catalogGrid" class="product-grid" role="list"></div>
+
+        <div id="catalogEmptyState" class="empty-state hidden" role="status">
+          <h3 class="empty-state-title">Mos mahsulot topilmadi</h3>
+          <p class="empty-state-copy">
+            Tanlangan filtr yoki qidiruv so‘rovi bo‘yicha mahsulot mavjud emas. Barcha modellarni ko‘rish uchun filtrlarni tozalang.
+          </p>
+          <button type="button" id="resetFromEmptyBtn" class="btn btn-primary">Filtrlarni tozalash</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Featured Campaign -->
+    <section id="campaign" class="campaign-section" aria-labelledby="campaignHeading">
+      <div class="campaign-media-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=1800&q=85"
+          alt="Minimalist libosdagi erkak model studiya muhitida"
+          class="campaign-image"
+          loading="lazy"
+        />
+        <div class="campaign-overlay" aria-hidden="true"></div>
+      </div>
+      <div class="container campaign-content reveal-item">
+        <p class="eyebrow-label campaign-eyebrow">MAXSUS KAMPANIYA</p>
+        <h2 id="campaignHeading" class="campaign-title">THE ART OF SIMPLICITY</h2>
+        <p class="campaign-copy">Kamroq detal. Ko‘proq xarakter.</p>
+        <a href="#catalog" class="btn btn-light">Kolleksiyani kashf etish</a>
+      </div>
+    </section>
+
+    <!-- 8. Best Sellers (4 Premium Cards) -->
+    <section id="best-sellers" class="section section-dark" aria-labelledby="bestSellersHeading">
+      <div class="container">
+        <div class="section-header section-header-split reveal-item">
+          <div>
+            <p class="eyebrow-label section-eyebrow-light">ENG KO‘P TANLANGAN</p>
+            <h2 id="bestSellersHeading" class="section-title section-title-light">Xit Modellar</h2>
+          </div>
+          <p class="section-subcopy section-subcopy-light">
+            Mijozlarimiz ishonchini qozongan va har mavsumda dolzarb bo‘lib qoladigan klassik tanlovlar.
+          </p>
+        </div>
+
+        <div id="bestSellersGrid" class="product-grid product-grid-4" role="list"></div>
+      </div>
+    </section>
+
+    <!-- 9. Brand Philosophy -->
+    <section id="philosophy" class="section section-ivory" aria-labelledby="philosophyHeading">
+      <div class="container philosophy-grid">
+        <div class="philosophy-media reveal-item">
+          <img
+            src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=1200&q=85"
+            alt="VÉRTO brend falsafasi — zamonaviy erkaklar uslubi"
+            class="philosophy-image"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="philosophy-content reveal-item">
+          <p class="eyebrow-label section-eyebrow">BREND FALSAFASI</p>
+          <h2 id="philosophyHeading" class="philosophy-title">KIYIMDAN KO‘PROQ. BU — XARAKTER.</h2>
+          <p class="philosophy-description">
+            VÉRTO — bu shunchaki kiyim emas. Bu o‘z uslubini biladigan, detallarga e'tibor beradigan va o‘ziga ishonadigan erkaklar uchun yaratilgan zamonaviy moda qarashidir.
+          </p>
+          <div class="philosophy-pillars">
+            <div class="pillar-item">
+              <span class="pillar-num">01</span>
+              <div>
+                <h3 class="pillar-heading">Arxitekturaviy bichim</h3>
+                <p class="pillar-text">Yelka chizig‘i, mato og‘irligi va harakat erkinligining aniq muvozanati.</p>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-num">02</span>
+              <div>
+                <h3 class="pillar-heading">Bosiq neytral palitra</h3>
+                <p class="pillar-text">Ko‘mir, zaytun, tosh kulrang va fil suyagi ranglarining oson uyg‘unligi.</p>
+              </div>
+            </div>
+          </div>
+          <a href="#catalog" class="btn btn-primary">Kolleksiyaga o‘tish</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Testimonials (Clearly Marked Illustrative Demo Feedback) -->
+    <section id="testimonials" class="section section-stone" aria-labelledby="testimonialsHeading">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <p class="eyebrow-label section-eyebrow">MIJOZLAR TAASSUROTLARI</p>
+          <h2 id="testimonialsHeading" class="section-title">Uslub va Ishonch Fikrlari</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal-item">
+            <span class="demo-badge">Namuna fikr — Demo</span>
+            <p class="testimonial-quote">
+              “Kostyumning matosi juda mayin va havo o‘tkazuvchan. Muhim uchrashuvlarda ham o‘zimni yengil va ishonchli his qilaman.”
+            </p>
+            <div class="testimonial-author">
+              <strong>Javohir Karimov</strong>
+              <span>Toshkent • Namuna sharh</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal-item">
+            <span class="demo-badge">Namuna fikr — Demo</span>
+            <p class="testimonial-quote">
+              “Minimalist ko‘ylak va kurtkalarni bir-biriga moslashtirish juda oson. Ortiqcha bezaksiz, ammo darhol e'tibor tortadigan dizayn.”
+            </p>
+            <div class="testimonial-author">
+              <strong>Sardorbek Tursunov</strong>
+              <span>Samarqand • Namuna sharh</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal-item">
+            <span class="demo-badge">Namuna fikr — Demo</span>
+            <p class="testimonial-quote">
+              “Oyoq kiyim va charm aksessuarlar sifati yuqori darajada. Buyurtma jarayoni tez va tushunarli tashkil etilgan.”
+            </p>
+            <div class="testimonial-author">
+              <strong>Azizbek Rahimov</strong>
+              <span>Buxoro • Namuna sharh</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Newsletter -->
+    <section id="newsletter" class="section section-dark newsletter-section" aria-labelledby="newsletterHeading">
+      <div class="container newsletter-box reveal-item">
+        <p class="eyebrow-label section-eyebrow-light">Yopiq takliflar</p>
+        <h2 id="newsletterHeading" class="newsletter-title">VÉRTO DUNYOSIGA QO‘SHILING</h2>
+        <p class="newsletter-copy">
+          Yangi kolleksiyalar, maxsus takliflar va moda yangiliklaridan birinchilardan bo‘lib xabardor bo‘ling.
+        </p>
+
+        <form id="newsletterForm" class="newsletter-form" novalidate>
+          <div class="newsletter-input-group">
+            <label for="newsletterEmail" class="sr-only">Elektron pochta manzili</label>
+            <input
+              type="email"
+              id="newsletterEmail"
+              name="email"
+              class="input-control newsletter-input"
+              placeholder="Elektron pochtangizni kiriting (masalan: ism@misol.uz)"
+              required
+            />
+            <button type="submit" class="btn btn-light newsletter-submit">Obuna bo‘lish</button>
+          </div>
+          <p id="newsletterMessage" class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="#top" class="brand-logo footer-logo">VÉRTO</a>
+        <p class="footer-description">
+          Zamonaviy erkaklar uchun yevropacha minimalist uslub, sifatli matolar va nafis siluetlar uyg‘unligi.
+        </p>
+        <div class="social-links">
+          <a href="#newsletter" class="social-link" aria-label="VÉRTO Instagram sahifasi (Demo havola)">
+            Instagram
+          </a>
+          <a href="#newsletter" class="social-link" aria-label="VÉRTO Telegram kanali (Demo havola)">
+            Telegram
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Navigatsiya</h3>
+        <ul class="footer-links">
+          <li><a href="#new-arrivals">Yangi kolleksiya</a></li>
+          <li><a href="#catalog">Kiyimlar</a></li>
+          <li><a href="#categories">Oyoq kiyimlar</a></li>
+          <li><a href="#catalog" data-filter-category="Aksessuarlar">Aksessuarlar</a></li>
+          <li><a href="#philosophy">Brend haqida</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Mijozlarni qo‘llab-quvvatlash</h3>
+        <ul class="footer-links">
+          <li><a href="#catalog">O‘lchamlar jadvali (Demo)</a></li>
+          <li><a href="#newsletter">Yetkazib berish shartlari (Demo)</a></li>
+          <li><a href="#newsletter">Almashtirish va qaytarish (Demo)</a></li>
+          <li><a href="#philosophy">Maxfiylik siyosati (Demo)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Aloqa (Demo ma'lumotlar)</h3>
+        <ul class="footer-contact-list">
+          <li>Manzil: Toshkent sh., Mirobod t., Namuna ko‘cha 12 (Demo)</li>
+          <li>Telefon: +998 (71) 200-00-00 (Demo)</li>
+          <li>E-pochta: demo-concierge@verto-fashion.uz</li>
+          <li>Ish vaqti: Har kuni 10:00 — 21:00</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear">2026</span> VÉRTO. Barcha huquqlar himoyalangan. Namoyish veb-sayti (Demo).</p>
+    </div>
+  </footer>
+
+  <!-- Backdrop Overlay for Drawers & Modals -->
+  <div id="globalBackdrop" class="backdrop hidden" aria-hidden="true"></div>
+
+  <!-- Search Overlay Modal -->
+  <div
+    id="searchModal"
+    class="modal-panel search-modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="searchModalTitle"
+  >
+    <div class="modal-header">
+      <h2 id="searchModalTitle" class="modal-title">Katalogdan qidirish</h2>
+      <button type="button" id="closeSearchBtn" class="close-btn" aria-label="Qidiruv oynasini yopish">&times;</button>
+    </div>
+    <div class="search-modal-body">
+      <div class="search-input-wrapper">
+        <label for="overlaySearchInput" class="sr-only">Mahsulot nomini yozing</label>
+        <input
+          type="search"
+          id="overlaySearchInput"
+          class="input-control search-overlay-input"
+          placeholder="Masalan: Kostyum, Ko‘ylak, Loafers, Kurtka..."
+        />
+      </div>
+      <div id="searchResultsContainer" class="search-results-grid" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Product Quick View Modal -->
+  <div
+    id="quickViewModal"
+    class="modal-panel quickview-modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qvTitle"
+  >
+    <button type="button" id="closeQuickViewBtn" class="close-btn quickview-close" aria-label="Tezkor ko‘rishni yopish">&times;</button>
+    <div id="quickViewContent" class="quickview-grid"></div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <aside
+    id="wishlistDrawer"
+    class="side-drawer hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="wishlistDrawerTitle"
+  >
+    <div class="drawer-header">
+      <h2 id="wishlistDrawerTitle" class="drawer-title">Sevimlilar</h2>
+      <button type="button" id="closeWishlistBtn" class="close-btn" aria-label="Sevimlilar panelini yopish">&times;</button>
+    </div>
+    <div id="wishlistItemsContainer" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <button type="button" id="wishlistClearBtn" class="btn btn-outline-dark btn-full">Ro‘yxatni tozalash</button>
+    </div>
+  </aside>
+
+  <!-- Shopping Cart Drawer -->
+  <aside
+    id="cartDrawer"
+    class="side-drawer hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cartDrawerTitle"
+  >
+    <div class="drawer-header">
+      <h2 id="cartDrawerTitle" class="drawer-title">Xarid savatchasi</h2>
+      <button type="button" id="closeCartBtn" class="close-btn" aria-label="Savatchani yopish">&times;</button>
+    </div>
+    <div id="cartItemsContainer" class="drawer-body"></div>
+    <div id="cartDrawerFooter" class="drawer-footer">
+      <div class="cart-summary-rows">
+        <div class="cart-summary-row">
+          <span>Oraliq jami</span>
+          <strong id="cartSubtotal">0 so‘m</strong>
+        </div>
+        <div class="cart-summary-row">
+          <span>Yetkazib berish (O‘zbekiston bo‘ylab)</span>
+          <span id="cartShipping">Bepul</span>
+        </div>
+        <div class="cart-summary-row cart-total-row">
+          <span>Jami</span>
+          <strong id="cartTotal">0 so‘m</strong>
+        </div>
+      </div>
+      <button type="button" id="openCheckoutBtn" class="btn btn-primary btn-full">
+        Buyurtma berish (Demo)
+      </button>
+    </div>
+  </aside>
+
+  <!-- Frontend Checkout Demo Modal -->
+  <div
+    id="checkoutModal"
+    class="modal-panel checkout-modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkoutModalTitle"
+  >
+    <div class="modal-header">
+      <div>
+        <span class="demo-badge">Frontend Namoyish — Demo</span>
+        <h2 id="checkoutModalTitle" class="modal-title">Buyurtmani rasmiylashtirish (Demo)</h2>
+      </div>
+      <button type="button" id="closeCheckoutBtn" class="close-btn" aria-label="Buyurtma oynasini yopish">&times;</button>
+    </div>
+
+    <div id="checkoutBody" class="checkout-body">
+      <form id="checkoutForm" class="checkout-layout" novalidate>
+        <div class="checkout-fields">
+          <div class="form-field">
+            <label for="customerName" class="field-label">Ism va familiya *</label>
+            <input
+              type="text"
+              id="customerName"
+              name="customerName"
+              class="input-control"
+              placeholder="Masalan: Jasurbek Alimov"
+              required
+            />
+            <span class="field-error" id="customerNameError"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="customerPhone" class="field-label">Telefon raqami *</label>
+            <input
+              type="tel"
+              id="customerPhone"
+              name="customerPhone"
+              class="input-control"
+              placeholder="+998 90 123 45 67"
+              required
+            />
+            <span class="field-error" id="customerPhoneError"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="deliveryAddress" class="field-label">Yetkazib berish manzili *</label>
+            <textarea
+              id="deliveryAddress"
+              name="deliveryAddress"
+              rows="3"
+              class="input-control textarea-control"
+              placeholder="Shahar, tuman, ko‘cha, uy/kvartira raqami..."
+              required
+            ></textarea>
+            <span class="field-error" id="deliveryAddressError"></span>
+          </div>
+
+          <p class="checkout-disclaimer">
+            Eslatma: Ushbu forma faqat frontend namoyish (demo) uchun mo‘ljallangan. Haqiqiy to‘lovlar yechilmaydi va real buyurtmalar rasmiylashtirilmaydi.
+          </p>
+        </div>
+
+        <aside class="checkout-summary-box" aria-label="Buyurtma xulosasi">
+          <h3 class="summary-box-title">Buyurtma xulosasi</h3>
+          <div id="checkoutItemsList" class="checkout-items-list"></div>
+          <div class="checkout-totals">
+            <div class="cart-summary-row">
+              <span>Mahsulotlar soni</span>
+              <span id="checkoutItemCount">0 dona</span>
+            </div>
+            <div class="cart-summary-row cart-total-row">
+              <span>Jami to‘lov (Demo)</span>
+              <strong id="checkoutTotalAmount">0 so‘m</strong>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Tasdiqlash (Demo)</button>
+        </aside>
+      </form>
+
+      <div id="checkoutConfirmation" class="checkout-confirmation hidden" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Back to Top Button -->
+  <button
+    type="button"
+    id="backToTopBtn"
+    class="back-to-top hidden"
+    aria-label="Sahifa yuqorisiga qaytish"
+  >
+    &uarr;
+  </button>
+
+  <!-- Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>
